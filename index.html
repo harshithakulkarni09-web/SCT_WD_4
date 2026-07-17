@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tasks — Personal To-Do</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ============ AURORA BACKDROP ============ -->
+<div class="aurora-bg" aria-hidden="true">
+  <span class="blob blob-1"></span>
+  <span class="blob blob-2"></span>
+  <span class="blob blob-3"></span>
+  <span class="blob blob-4"></span>
+</div>
+
+<!-- ============ TOP APP BAR ============ -->
+<header class="app-bar">
+  <div class="app-bar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12.5L10 17.5L19 6.5" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-name">Tasks</span>
+    </div>
+    <div class="search-wrap">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="searchInput" type="text" placeholder="Search tasks" autocomplete="off" />
+    </div>
+    <button id="themeToggle" class="icon-btn" title="Toggle dark mode" aria-label="Toggle dark mode">
+      <svg id="themeIconSun" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/><path d="M12 2.5V5M12 19V21.5M4.2 4.2L6 6M18 18L19.8 19.8M2.5 12H5M19 12H21.5M4.2 19.8L6 18M18 6L19.8 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg id="themeIconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" style="display:none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ============ GREETING + STATS ============ -->
+  <section class="dashboard">
+    <div class="greeting-block">
+      <h1 id="greetingText">Good Morning, Harshitha</h1>
+      <p class="datetime-line"><span id="dateText"></span> · <span id="timeText"></span></p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card stat-total">
+        <div class="stat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="2"/><path d="M8 12H16M8 8H16M8 16H12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <span class="stat-value" id="statTotal">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-card stat-pending">
+        <div class="stat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <span class="stat-value" id="statPending">0</span>
+        <span class="stat-label">Pending</span>
+      </div>
+      <div class="stat-card stat-done">
+        <div class="stat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><path d="M8.5 12.5L10.5 14.5L15.5 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="stat-value" id="statCompleted">0</span>
+        <span class="stat-label">Completed</span>
+      </div>
+      <div class="stat-card stat-progress">
+        <div class="progress-ring-wrap">
+          <svg width="46" height="46" viewBox="0 0 46 46">
+            <circle cx="23" cy="23" r="19" stroke="var(--border)" stroke-width="4" fill="none"/>
+            <circle id="progressRing" cx="23" cy="23" r="19" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="119.4" transform="rotate(-90 23 23)"/>
+          </svg>
+          <span class="progress-pct" id="statPct">0%</span>
+        </div>
+        <span class="stat-label">Complete</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FILTER / SORT BAR ============ -->
+  <section class="control-bar">
+    <div class="chip-row" id="filterChips">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="pending">Pending</button>
+      <button class="chip" data-filter="completed">Completed</button>
+    </div>
+
+    <div class="control-selects">
+      <select id="categoryFilter" class="select-input">
+        <option value="all">All categories</option>
+        <option value="Study">Study</option>
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Health">Health</option>
+        <option value="Others">Others</option>
+      </select>
+
+      <select id="priorityFilter" class="select-input">
+        <option value="all">All priorities</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+
+      <select id="sortSelect" class="select-input">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="dueDate">Due date</option>
+        <option value="priority">Priority</option>
+        <option value="alpha">Alphabetical</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- ============ TASK LIST ============ -->
+  <section class="task-section">
+    <div id="pendingList" class="task-list"></div>
+
+    <div id="completedWrap" class="completed-wrap" style="display:none">
+      <button id="completedToggle" class="completed-toggle">
+        <svg id="completedChevron" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Completed (<span id="completedCount">0</span>)</span>
+      </button>
+      <div id="completedList" class="task-list"></div>
+    </div>
+
+    <div id="emptyState" class="empty-state" style="display:none">
+      <svg width="120" height="120" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="90" fill="var(--empty-bg)"/>
+        <rect x="55" y="60" width="90" height="94" rx="10" fill="var(--card-bg)" stroke="var(--border)" stroke-width="2"/>
+        <rect x="70" y="80" width="60" height="7" rx="3.5" fill="var(--border)"/>
+        <rect x="70" y="98" width="45" height="7" rx="3.5" fill="var(--border)"/>
+        <rect x="70" y="116" width="52" height="7" rx="3.5" fill="var(--border)"/>
+        <circle cx="140" cy="145" r="26" fill="var(--accent)"/>
+        <path d="M129 145L137 153L153 137" stroke="white" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h3 id="emptyTitle">All clear for now</h3>
+      <p id="emptySubtitle">Add a task below to get your day moving.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ SCROLL TO TOP ============ -->
+<button id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M12 5L6 11M12 5L18 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<!-- ============ FLOATING ADD BUTTON ============ -->
+<button id="fabAdd" class="fab" aria-label="Add task">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="white" stroke-width="2.6" stroke-linecap="round"/></svg>
+</button>
+
+<!-- ============ ADD / EDIT TASK SHEET ============ -->
+<div id="taskModalOverlay" class="modal-overlay" style="display:none">
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <h2 id="modalTitle">New Task</h2>
+      <button id="closeModal" class="icon-btn" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <form id="taskForm" class="modal-form">
+      <div class="field">
+        <label for="taskTitle">Title <span class="req">*</span></label>
+        <input type="text" id="taskTitle" placeholder="e.g. Finish UI research" maxlength="80" />
+        <span class="error-text" id="titleError">Please enter a task title</span>
+      </div>
+
+      <div class="field">
+        <label for="taskDesc">Description</label>
+        <textarea id="taskDesc" rows="2" placeholder="Add a short description"></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="taskCategory">Category</label>
+          <select id="taskCategory">
+            <option>Study</option>
+            <option>Work</option>
+            <option>Personal</option>
+            <option>Shopping</option>
+            <option>Health</option>
+            <option>Others</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="taskPriority">Priority</label>
+          <select id="taskPriority">
+            <option>Medium</option>
+            <option>High</option>
+            <option>Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="taskDate">Due date</label>
+          <input type="date" id="taskDate" />
+        </div>
+        <div class="field">
+          <label for="taskTime">Due time</label>
+          <input type="time" id="taskTime" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="taskNotes">Notes</label>
+        <textarea id="taskNotes" rows="2" placeholder="Optional notes"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="cancelBtn" class="btn btn-ghost">Cancel</button>
+        <button type="submit" id="saveBtn" class="btn btn-primary">Save task</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ DELETE CONFIRM ============ -->
+<div id="confirmOverlay" class="modal-overlay" style="display:none">
+  <div class="confirm-box">
+    <h3>Delete this task?</h3>
+    <p>This action can't be undone.</p>
+    <div class="confirm-actions">
+      <button id="confirmCancel" class="btn btn-ghost">Cancel</button>
+      <button id="confirmDelete" class="btn btn-danger">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div id="toast" class="toast"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
