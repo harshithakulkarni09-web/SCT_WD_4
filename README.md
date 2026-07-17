@@ -57,14 +57,6 @@ No installation or build step required.
 2. Open `index.html` directly in any modern browser, **or**
 3. Open the folder in VS Code and run it with the Live Server extension.
 
-## Screenshots
-
-_Add screenshots here after running the app locally, e.g._
-
-- `screenshots/dashboard-light.png`
-- `screenshots/dashboard-dark.png`
-- `screenshots/add-task.png`
-
 ## Future Enhancements
 
 - Drag-and-drop task reordering
